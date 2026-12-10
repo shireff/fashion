@@ -173,9 +173,12 @@ export function generateMetadata({
   const pageDescription = isArabic
     ? descriptionAr || description || siteConfig.descriptionAr
     : description || descriptionAr || siteConfig.description;
-  const fullTitle = pageTitle.includes(siteConfig.name)
+  const siteName = isArabic ? siteConfig.nameAr : siteConfig.name;
+  // Compare against the name for this locale, otherwise the Arabic default page
+  // title gets the site name appended to itself ("هِدمة | هِدمة").
+  const fullTitle = pageTitle.includes(siteName)
     ? pageTitle
-    : `${pageTitle} | ${isArabic ? siteConfig.nameAr : siteConfig.name}`;
+    : `${pageTitle} | ${siteName}`;
 
   const pageKeywords = keywords || (isArabic ? siteConfig.keywords.ar : siteConfig.keywords.en);
 
